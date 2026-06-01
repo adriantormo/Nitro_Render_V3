@@ -114,6 +114,10 @@ export class UserProfileParser implements IMessageParser
         this._prefixFont = wrapper.readString();
         this._displayOrder = wrapper.readString();
 
+        if(!wrapper.bytesAvailable) return true;
+
+        this._totalBadges = wrapper.readInt();
+
         return true;
     }
 
